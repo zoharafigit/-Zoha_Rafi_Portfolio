@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080708">
+<title>Zoha Rafi — Web Developer & Creative Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Italianno&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080708;--pink:#efa8bd;--pink2:#f7dce5;--cream:#fffaf8;--muted:#bdb4b8;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:#fff;font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.site{width:100%;max-width:none;margin:0;background:var(--black);overflow:hidden;box-shadow:none}
+.nav{height:76px;padding:0 4%;display:flex;align-items:center;justify-content:space-between;gap:24px;position:absolute;z-index:50;width:100%;top:0;left:0;background:transparent;color:#fff}
+.brand{font-size:13px;font-weight:900;letter-spacing:.18em;flex:0 0 auto}.brand span{color:#d77f9d}.navlinks{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.1vw,30px);font-size:clamp(10px,.78vw,12px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;flex:1 1 auto;min-width:0;white-space:nowrap}.navlinks a{display:inline-block;white-space:nowrap;transition:.25s;color:#fff}.navlinks a:hover{color:#d77f9d}.navright{display:flex;gap:18px;font-size:18px;flex:0 0 auto}.search-trigger{border:0;background:transparent;color:inherit;font-size:20px;padding:5px 8px;cursor:pointer}.search-trigger:hover{color:#c97994}
+.hero{min-height:680px;display:grid;grid-template-columns:56% 44%;position:relative}
+.hero-left{background:var(--black);padding:140px 8% 70px 8%;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.script-watermark{position:absolute;top:28px;left:5%;font:clamp(100px,17vw,245px)/.8 "Italianno",cursive;color:#fff;opacity:.075;white-space:nowrap;transform:rotate(-9deg);pointer-events:none}
+.intro-copy{display:flex;justify-content:space-between;gap:25px;max-width:570px;position:relative;z-index:1;margin-bottom:55px}
+.intro-copy p{font-size:11px;line-height:1.65;color:#e8dfe2;max-width:190px;margin:0}
+.hero-title{position:relative;z-index:2;margin:0;max-width:100%;text-transform:uppercase;font-size:clamp(48px,7.1vw,104px);font-weight:900;line-height:.88;letter-spacing:-.065em;overflow-wrap:normal}
+.hero-title .line{display:block;white-space:nowrap;max-width:100%}.hero-title .line:last-child{font-size:.82em;letter-spacing:-.075em}.pink{color:var(--pink)}.script-name{font:clamp(75px,10vw,142px)/.55 "Italianno",cursive;text-transform:none;letter-spacing:0;color:#fff;display:inline-block;transform:rotate(-8deg);margin-left:-.08em;position:relative;top:8px;z-index:3}
+.hero-sub{display:flex;align-items:center;gap:13px;margin-top:23px;max-width:520px}.mini-thumb{width:70px;height:58px;background:linear-gradient(135deg,#f4cbd7,#a96f80);display:grid;place-items:center;color:#28161d;font-size:25px;flex:none}.hero-sub strong{font-size:clamp(26px,4vw,55px);line-height:.9;letter-spacing:-.055em;text-transform:uppercase}
+.hero-image{position:relative;min-height:680px;background:linear-gradient(135deg,#f8dfe7,#eeb7c8 48%,#fff7f8);overflow:hidden}
+.hero-image:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,#fff9 0,transparent 35%),linear-gradient(90deg,#eebdcb22,transparent)}
+.portrait{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%;mix-blend-mode:multiply}
+.portrait-fallback{height:90%;width:75%;border-radius:48% 48% 5% 5%;background:linear-gradient(150deg,#f4cbd6,#d38fa5);display:flex;align-items:center;justify-content:center;color:#fff;font:100px "Playfair Display",serif;opacity:.0}
+.image-caption{position:absolute;bottom:10%;right:9%;background:#080708;color:#fff;padding:17px 24px 17px 62px;font-size:12px;letter-spacing:.03em;min-width:210px}
+.image-caption:before{content:"Zoha";position:absolute;font:58px "Italianno",cursive;left:-32px;top:-43px;color:#fff;transform:rotate(-10deg)}
+.scroll-note{position:absolute;bottom:28px;left:8%;font-size:9px;letter-spacing:.2em;color:#8f858a;text-transform:uppercase}
+.section{padding:100px 8%;background:var(--black)}.section.light{background:#f9edf0;color:#171114}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:45px}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#d98ba5;font-weight:700}.light .eyebrow{color:#bd718b}
+h2{font-size:clamp(42px,6vw,78px);letter-spacing:-.065em;line-height:.9;margin:12px 0 0;text-transform:uppercase}h2 em{font:clamp(55px,7vw,92px) "Italianno",cursive;text-transform:none;letter-spacing:0;color:var(--pink);font-weight:400}
+.section-desc{max-width:300px;color:#bdb4b8;font-size:13px;line-height:1.7}.light .section-desc{color:#76676d}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.about-visual{min-height:390px;background:linear-gradient(145deg,#f4cbd7,#d88da5);position:relative;overflow:hidden;display:grid;place-items:center;color:#2b151e}
+.about-visual .big-z{font:260px/.8 "Italianno",cursive;transform:rotate(-12deg);color:#fff}.about-stamp{position:absolute;bottom:22px;right:22px;background:#090708;color:#fff;padding:18px 22px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.about-text h3{font-size:32px;letter-spacing:-.04em;margin:0 0 18px}.about-text p{color:#c7bdc1;font-size:14px;line-height:1.9}.about-text .signature{font:52px "Italianno",cursive;color:var(--pink);margin-top:18px}
+.stats{display:flex;gap:35px;margin-top:28px;flex-wrap:wrap}.stat strong{display:block;font-size:28px;color:var(--pink)}.stat span{font-size:10px;color:#a99fa3;text-transform:uppercase;letter-spacing:.1em}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.project{background:#151214;border:1px solid #ffffff18;overflow:hidden;transition:.3s}.project:hover{transform:translateY(-7px);border-color:#eaa8bd88}.project-art{height:260px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#f0c4d1,#f9e9ed);color:#171014}
+.project:nth-child(2) .project-art{background:linear-gradient(135deg,#c5d8c7,#e9efe5)}.project:nth-child(3) .project-art{background:linear-gradient(135deg,#171d36,#6d719d);color:white}.project:nth-child(4) .project-art{background:linear-gradient(135deg,#d7b98b,#f4e8cf)}
+.project-art .art-word{font-size:clamp(35px,5vw,65px);font-weight:900;letter-spacing:-.08em;text-transform:uppercase;text-align:center;line-height:.9}.project-art .art-script{font:58px "Italianno",cursive;position:absolute;right:10%;bottom:12%;transform:rotate(-9deg)}
+.preview-btn{position:absolute;left:18px;bottom:18px;border:0;background:#090708;color:white;padding:12px 16px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.project-info{padding:23px 24px 25px}.project-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.project h3{margin:0;font-size:23px;letter-spacing:-.04em}.project-type{font-size:9px;color:var(--pink);letter-spacing:.13em;text-transform:uppercase}.project p{color:#bdb4b8;font-size:12px;line-height:1.7;max-width:520px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}.tags span{border:1px solid #ffffff25;padding:6px 9px;font-size:9px;color:#ddd1d6}.project-links{display:flex;gap:18px;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.project-links a{border-bottom:1px solid var(--pink);padding-bottom:4px}
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px}.skill-group h3{font-size:21px;margin:0 0 20px}.skill-pills{display:flex;gap:10px;flex-wrap:wrap}.skill-pills span{border:1px solid #ffffff2a;padding:12px 16px;border-radius:99px;font-size:12px;transition:.25s}.skill-pills span:hover{background:var(--pink);color:#160c10;border-color:var(--pink);transform:translateY(-3px)}
+.timeline{border-left:1px solid #d58aa2;margin-left:8px;padding-left:30px}.timeline-item{position:relative;margin-bottom:30px}.timeline-item:before{content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;background:var(--pink);border-radius:50%;box-shadow:0 0 0 5px #efa8bd22}.timeline-item small{color:var(--pink);letter-spacing:.15em;font-size:9px;text-transform:uppercase}.timeline-item h3{font-size:19px;margin:8px 0}.timeline-item p{font-size:12px;color:#bdb4b8;line-height:1.7;margin:0}
+.contact{background:var(--pink);color:#160d11;padding:90px 8%;position:relative;overflow:hidden}.contact:after{content:"Zoha";position:absolute;font:clamp(170px,30vw,390px)/.8 "Italianno",cursive;color:#fff;opacity:.17;right:-10px;bottom:-65px;pointer-events:none}.contact h2{max-width:800px}.contact h2 em{color:#fff}.contact-row{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:35px;position:relative;z-index:1}.contact-copy{max-width:360px;font-size:13px;line-height:1.8}.contact-links{display:flex;gap:10px;flex-wrap:wrap}.contact-links a{background:#090708;color:#fff;padding:14px 19px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;transition:.25s}.contact-links a:hover{background:#fff;color:#090708}
+footer{background:#090708;padding:25px 8%;display:flex;justify-content:space-between;gap:15px;color:#968c91;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.modal{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:20;padding:20px}.modal.open{display:grid}.modal-box{width:min(900px,100%);background:#100d0f;padding:16px;position:relative}.modal video{width:100%;max-height:75vh;background:#000;display:block}.modal-close{position:absolute;right:12px;top:12px;z-index:2;border:0;background:var(--pink);color:#111;padding:9px 13px}
+.menu-toggle{display:none;background:transparent;border:0;font-size:22px;color:#111}
+.search-overlay{position:fixed;inset:0;background:#080708eF;z-index:200;display:none;align-items:flex-start;justify-content:center;padding:14vh 20px 30px}.search-overlay.open{display:flex}.search-panel{width:min(650px,100%);background:#f9edf0;color:#160d11;padding:28px;box-shadow:0 25px 80px #0008;position:relative}.search-panel label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a85f78;margin-bottom:14px}.search-row{display:flex;gap:10px;border-bottom:1px solid #cdaab5;padding-bottom:12px}.search-row input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:22px "DM Sans",sans-serif;color:#160d11}.search-close{border:0;background:#090708;color:#fff;padding:9px 13px}.search-results{margin-top:16px;display:grid;gap:8px}.search-results a{padding:12px 10px;border-bottom:1px solid #ead6dc;font-size:13px;display:flex;justify-content:space-between}.search-results a:hover{background:#f1dce3}.search-empty{font-size:12px;color:#76676d;padding:12px 0}
+@media(max-width:800px){.site{width:100%;margin:0}.nav{position:absolute;width:100%;top:0;height:65px;padding:0 6%;background:transparent;color:#fff}.navlinks{display:none;position:absolute;top:65px;left:0;right:0;background:#080708;color:#fff;padding:22px 6%;flex-direction:column;align-items:flex-start;gap:20px;box-shadow:0 14px 22px #0008}.navlinks a{color:#fff}.navlinks.show{display:flex}.menu-toggle{display:block;color:#fff}.navright{display:flex;margin-left:auto;margin-right:12px}.search-trigger{font-size:22px;color:#fff}.hero{grid-template-columns:1fr}.hero-left{min-height:590px;padding:120px 7% 65px}.hero-image{min-height:520px}.hero-title{font-size:clamp(48px,12vw,85px)}.hero-title .line:last-child{font-size:.82em}.intro-copy{margin-bottom:42px}.section{padding:75px 7%}.about-grid,.skills-wrap{grid-template-columns:1fr}.about-visual{min-height:300px}.projects{grid-template-columns:1fr}.project-art{height:230px}.section-head{display:block}.section-desc{margin-top:20px}.contact-row{display:block}.contact-links{margin-top:25px}footer{padding:23px 7%;flex-direction:column}}
+@media(max-width:430px){.hero-title{font-size:clamp(39px,10.5vw,47px)}.script-name{font-size:76px}.hero-sub strong{font-size:31px}.intro-copy p{font-size:10px}.image-caption{right:5%;bottom:8%;}.stats{gap:22px}}
+
+/* Added signature loader, custom cursor and CV download */
+#preloader{position:fixed;inset:0;background:#080708;z-index:1000;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s ease}
+#preloader.hide{opacity:0;visibility:hidden}
+.loader-inner{text-align:center;color:#fff}
+.loader-name{font:clamp(68px,12vw,125px)/.8 "Italianno",cursive;color:var(--pink);display:block;animation:signaturePulse 1.5s ease-in-out infinite alternate}
+.loader-caption{display:block;margin-top:25px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#bdb4b8}
+.loader-line{width:150px;height:2px;background:#ffffff22;margin:18px auto 0;overflow:hidden}
+.loader-line:after{content:"";display:block;height:100%;width:45%;background:var(--pink);animation:loadLine 1.2s ease-in-out infinite}
+@keyframes loadLine{from{transform:translateX(-110%)}to{transform:translateX(330%)}}
+@keyframes signaturePulse{from{opacity:.65;transform:translateY(5px) rotate(-4deg)}to{opacity:1;transform:translateY(0) rotate(-4deg)}}
+#customCursor{position:fixed;left:0;top:0;width:17px;height:17px;border:1.5px solid #efa8bd;border-radius:50%;pointer-events:none;z-index:999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .18s,height .18s,background .18s;display:none}
+#customCursor.active{width:38px;height:38px;background:#efa8bd55}
+.cv-button{display:inline-flex;align-items:center;gap:12px;margin-top:24px;background:var(--pink);color:#160c10;padding:15px 21px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:.25s;position:relative;z-index:3;width:max-content}
+.cv-button:hover{background:#fff;transform:translateY(-3px)}
+@media (pointer:fine) and (min-width:801px){#customCursor{display:block}body,a,button{cursor:none}}
+@media(max-width:800px){#customCursor{display:none!important}}
+</style>
+</head>
+<body>
+<div id="preloader" aria-label="Loading portfolio"><div class="loader-inner"><span class="loader-name">Zoha Rafi</span><span class="loader-caption">A creative portfolio</span><div class="loader-line"></div></div></div>
+<div id="customCursor"></div>
+<div class="site">
+<nav class="nav">
+  <a class="brand" href="#home">Z<span>R</span> / PORTFOLIO</a>
+  <div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Expertise</a><a href="#journey">Journey</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+  <div class="navright"><button class="search-trigger" id="searchOpen" aria-label="Search website" title="Search">⌕</button></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+</nav>
+<header class="hero" id="home">
+  <div class="hero-left">
+    <div class="script-watermark">Zoha Rafi</div>
+    <div class="intro-copy">
+      <p>I design and build thoughtful digital experiences that feel as beautiful as they work.</p>
+      <p>Curious by nature, creative by choice — turning ideas into interactive realities.</p>
+    </div>
+    <h1 class="hero-title">
+      <span class="line"><span class="pink">HELLO</span><span class="script-name">, I'm Zoha</span></span>
+      <span class="line">CREATIVE</span>
+      <span class="line">WEB</span>
+      <span class="line">DEVELOPER</span>
+    </h1>
+    <div class="hero-sub"><div class="mini-thumb">✦</div><strong>DESIGNING<br>WITH PURPOSE.</strong></div>
+    <a class="cv-button" href="CV.pdf" download>Download my CV <span>↓</span></a>
+    <div class="scroll-note">Scroll to explore ↓</div>
+  </div>
+  <div class="hero-image">
+    <div class="portrait">
+      <!-- Replace this image URL with your own portrait if you want to use a personal photo. -->
+      <img src="assets/imgs/g.jpeg" alt="Editorial portrait placeholder" onerror="this.style.display='none'">
+    </div>
+    <div class="image-caption">Explore my creative world</div>
+  </div>
+</header>
+
+<section class="section" id="about">
+  <div class="section-head"><div><div class="eyebrow">01 / A little introduction</div><h2>THE GIRL<br>BEHIND THE <em>code.</em></h2></div><p class="section-desc">A little creativity, a lot of curiosity, and a passion for building things on the web.</p></div>
+  <div class="about-grid">
+    <div class="about-visual"><div class="big-z">Z.</div><div class="about-stamp">Creative mind<br>Developer heart</div></div>
+    <div class="about-text">
+      <h3>Hi, I'm Zoha Rafi.</h3>
+      <p>I'm a web designer and aspiring web developer who enjoys bringing ideas to life through clean interfaces, thoughtful details and functional experiences. I love combining design and code to create websites that are easy to use and memorable to explore.</p>
+      <p>My current toolkit includes HTML, CSS, JavaScript, Bootstrap, PHP and MySQL. I'm always learning, experimenting and looking for new ways to grow as a developer.</p>
+      <div class="signature">Zoha Rafi</div>
+      <div class="stats"><div class="stat"><strong>06+</strong><span>Technologies</span></div><div class="stat"><strong>04</strong><span>Featured projects</span></div><div class="stat"><strong>∞</strong><span>Ideas to build</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section light" id="projects">
+  <div class="section-head"><div><div class="eyebrow">02 / Selected work</div><h2>MADE WITH<br><em>intention.</em></h2></div><p class="section-desc">A selection of projects where design meets problem-solving. Select “Watch preview” to open a project video after adding your video file.</p></div>
+  <div class="projects">
+    <article class="project">
+      <div class="project-art"><div class="art-word">SAJALIKA<br>WATER WORLD</div><div class="art-script">make a splash</div><button class="preview-btn" data-video="videos/Media3.mp4" data-muted="true">▶ Watch preview</button></div>
+      <div class="project-info"><div class="project-top"><h3>Sajalika / Water World</h3><span class="project-type">Frontend website</span></div><p>A vibrant water-park website concept focused on visual presentation, clear sections and an engaging visitor experience.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><a href="https://nimrazia46.github.io/water-world/" target="_blank" rel="noopener">Live website ↗</a></div></div>
+    </article>
+    <article class="project">
+      <div class="project-art"><div class="art-word">SAFE<br>KIDS SPACE</div><div class="art-script">learn safely</div><button class="preview-btn" data-video="videos/SafeKidsSpace Final.mp4">▶ Watch preview</button></div>
+      <div class="project-info"><div class="project-top"><h3>SafeKidsSpace</h3><span class="project-type">Web application</span></div><p>A child-friendly learning and entertainment platform concept with filtered content and dedicated experiences for kids, parents and teachers.</p><div class="tags"><span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><a href="https://github.com/zoharafigit/SafeKidsSpace" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+    </article>
+    <article class="project">
+      <div class="project-art"><div class="art-word">HARVEST<br>HUB</div><div class="art-script">farm to table</div><button class="preview-btn"muted data-video="videos/Media1.mp4" data-muted="true">▶ Watch preview</button></div>
+      <div class="project-info"><div class="project-top"><h3>HarvestHub</h3><span class="project-type">Marketplace concept</span></div><p>A local farm-products marketplace concept connecting farmers and customers through a simple digital shopping experience.</p><div class="tags"><span>UI/UX</span><span>Requirements</span><span>Marketplace</span></div><div class="project-links"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=zoharfi23aptech%40gmail.com&su=HarvestHub%20project&body=Hi%20Zoha%2C%0A%0AI%20would%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AProject%20details%3A%0A%0AThank%20you." target="_blank" rel="noopener noreferrer" data-email-cta="true" title="Opens a pre-filled Gmail message">Ask about project ↗</a></div></div>
+    </article>
+    <article class="project">
+      <div class="project-art"><div class="art-word">POWERPOINT SLIDE<br>Demo</div><div class="art-script">care made simple</div><button class="preview-btn" data-video="videos/Media2.mp4" data-muted="true">▶ Watch preview</button></div>
+      <div class="project-info"><div class="project-top"><h3>PowerPoint Slide System</h3><span class="project-type">Database project</span></div><p>A slide show demo for different project concept.</p><div class="tags"><span>POWERPOINT</span><span>Transition</span><span>Slideshow</span></div><div class="project-links"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=zoharfi23aptech%40gmail.com&su=VMS%20project&body=Hi%20Zoha%2C%0A%0AI%20would%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AProject%20details%3A%0A%0AThank%20you." target="_blank" rel="noopener noreferrer" data-email-cta="true" title="Opens a pre-filled Gmail message">Ask about project ↗</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="section-head"><div><div class="eyebrow">03 / My toolkit</div><h2>TOOLS OF<br><em>my trade.</em></h2></div><p class="section-desc">The technologies I use to turn concepts into responsive, useful and polished digital experiences.</p></div>
+  <div class="skills-wrap">
+    <div class="skill-group"><h3>Development</h3><div class="skill-pills"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span><span>PHP</span><span>MySQL</span><span>Flutter</span><span>C#</span></div></div>
+    <div class="skill-group"><h3>Microsoft Office</h3><div class="skill-pills"><span>Microsoft Word</span><span>Microsoft Excel</span><span>Microsoft PowerPoint</span></div></div>
+    <div class="skill-group"><h3>Creative & workflow</h3><div class="skill-pills"><span>Responsive Design</span><span>UI Design</span><span>Wireframing</span><span>Git & GitHub</span><span>Problem Solving</span><span>Prototyping</span></div></div>
+  </div>
+</section>
+
+<section class="section light" id="journey">
+  <div class="section-head"><div><div class="eyebrow">04 / The journey so far</div><h2>GROWING WITH<br><em>every line.</em></h2></div><p class="section-desc">Learning, building and improving — one project at a time.</p></div>
+  <div class="timeline">
+    <div class="timeline-item"><small>Education</small><h3>Aptech Learning</h3><p>Building a foundation in software development, web technologies and practical project work.</p></div>
+    <div class="timeline-item"><small>Education</small><h3>FSc — Pre-Engineering</h3><p>Academic background with a focus on mathematics, analytical thinking and problem-solving.</p></div>
+    <div class="timeline-item"><small>Experience</small><h3>Cashier Experience</h3><p>Developed communication, customer service, responsibility and attention-to-detail skills.</p></div>
+    <div class="timeline-item"><small>Now</small><h3>Growing as a Web Developer</h3><p>Creating projects, strengthening frontend skills and exploring opportunities in IT and web development.</p></div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-head"><div><div class="eyebrow">05 / Work with me</div><h2>LET'S CREATE<br><em>something great.</em></h2></div><p class="section-desc">From the first idea to the final file, I make the process clear, collaborative and professional.</p></div>
+  <div class="projects">
+    <article class="project"><div class="project-art"><div class="art-word">WEBSITE<br>DEVELOPMENT</div><div class="art-script">designed for you</div></div><div class="project-info"><h3>Website Development</h3><p>Responsive, modern websites for portfolios, businesses and personal projects — designed to look polished across desktop and mobile.</p><div class="tags"><span>Landing Pages</span><span>Portfolio Websites</span><span>Responsive Design</span></div><a href="https://mail.google.com/mail/?view=cm&fs=1&to=zoharfi23aptech%40gmail.com&su=Website%20Development%20Enquiry&body=Hi%20Zoha%2C%0A%0AI%20would%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AProject%20details%3A%0A%0AThank%20you." target="_blank" rel="noopener noreferrer" data-email-cta="true" title="Opens a pre-filled Gmail message" class="project-links">Discuss a website ↗</a></div></article>
+    <article class="project"><div class="project-art"><div class="art-word">DOCUMENTS<br>& PRESENTATIONS</div><div class="art-script">beautifully organised</div></div><div class="project-info"><h3>Documents & Presentations</h3><p>Neatly formatted Word documents, organised Excel spreadsheets and engaging PowerPoint presentations for study or work.</p><div class="tags"><span>Microsoft Word</span><span>Excel</span><span>PowerPoint</span></div><a href="https://mail.google.com/mail/?view=cm&fs=1&to=zoharfi23aptech%40gmail.com&su=Documents%20and%20Presentation%20Enquiry&body=Hi%20Zoha%2C%0A%0AI%20would%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AProject%20details%3A%0A%0AThank%20you." target="_blank" rel="noopener noreferrer" data-email-cta="true" title="Opens a pre-filled Gmail message" class="project-links">Discuss a document ↗</a></div></article>
+  </div>
+  <div class="section-head" style="margin-top:70px;margin-bottom:28px"><div><div class="eyebrow">A simple four-step process</div><h2 style="font-size:clamp(32px,4vw,52px)">FROM IDEA TO <em>done.</em></h2></div><p class="section-desc">A straightforward workflow keeps every project organised and on track.</p></div>
+  <div class="skills-wrap">
+    <div class="timeline">
+      <div class="timeline-item"><small>01 / Understand</small><h3>Share your idea</h3><p>Tell me what you need, your goals, preferred style and any reference material.</p></div>
+      <div class="timeline-item"><small>02 / Plan</small><h3>Confirm the details</h3><p>We agree on the content, structure, deliverables and timeline before work begins.</p></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item"><small>03 / Create</small><h3>Design and develop</h3><p>I build your website or prepare your documents with care and attention to detail.</p></div>
+      <div class="timeline-item"><small>04 / Deliver</small><h3>Review and receive</h3><p>You review the result, share any final adjustments and receive the completed work.</p></div>
+    </div>
+  </div>
+  <p style="margin-top:35px"><a class="cv-button" href="https://mail.google.com/mail/?view=cm&fs=1&to=zoharfi23aptech%40gmail.com&su=Project%20Enquiry&body=Hi%20Zoha%2C%0A%0AI%20would%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AProject%20details%3A%0A%0AThank%20you." target="_blank" rel="noopener noreferrer" data-email-cta="true" title="Opens a pre-filled Gmail message">Start a project <span>↗</span></a></p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow">06 / Have a project in mind?</div>
+  <h2>LET'S MAKE<br>SOMETHING <em>lovely.</em></h2>
+  <div class="contact-row"><p class="contact-copy">Have an opportunity, an idea or just want to say hello? I'd love to hear from you. Let's create something meaningful together.</p>
+    <div class="contact-links">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=zoharfi23aptech%40gmail.com&su=Hello%20Zoha%20%E2%80%94%20Project%20Enquiry&body=Hi%20Zoha%2C%0A%0AI%20would%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AProject%20details%3A%0A%0AThank%20you." target="_blank" rel="noopener noreferrer" data-email-cta="true" title="Opens a pre-filled Gmail message" aria-label="Email Zoha Rafi at zoharfi23aptech@gmail.com">Email me · zoharfi23aptech@gmail.com ↗</a>
+      <a href="https://www.linkedin.com/in/zoha-rafi-65b530451" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/zoharafigit" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+<footer><span>© 2026 Zoha Rafi · Designed with intention</span><span>Web Developer / Creative Thinker</span><a href="#home">Back to top ↑</a></footer>
+</div>
+<div class="search-overlay" id="searchOverlay" aria-hidden="true"><div class="search-panel" role="dialog" aria-modal="true" aria-label="Search portfolio"><label for="siteSearch">Search my portfolio</label><div class="search-row"><input id="siteSearch" type="search" placeholder="Try projects, services, skills..." autocomplete="off"><button class="search-close" id="searchClose" type="button">Close</button></div><div class="search-results" id="searchResults"><div class="search-empty">Type to find a section or project.</div></div></div></div>
+<div class="modal" id="videoModal" aria-hidden="true"><div class="modal-box"><button class="modal-close" id="modalClose">Close ✕</button><video id="projectVideo" controls playsinline></video></div></div>
+<script>
+// Signature preloader: fades away when the page is ready.
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('preloader').classList.add('hide'),650));
+// Custom pink cursor for desktop pointers.
+const customCursor=document.getElementById('customCursor');
+window.addEventListener('pointermove',e=>{customCursor.style.left=e.clientX+'px';customCursor.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('pointerenter',()=>customCursor.classList.add('active'));
+  el.addEventListener('pointerleave',()=>customCursor.classList.remove('active'));
+});
+// Portfolio search: finds matching sections and project cards.
+const searchOverlay=document.getElementById('searchOverlay');
+const searchInput=document.getElementById('siteSearch');
+const searchResults=document.getElementById('searchResults');
+const openSearch=()=>{searchOverlay.classList.add('open');searchOverlay.setAttribute('aria-hidden','false');setTimeout(()=>searchInput.focus(),50)};
+const closeSearch=()=>{searchOverlay.classList.remove('open');searchOverlay.setAttribute('aria-hidden','true')};
+document.getElementById('searchOpen').addEventListener('click',openSearch);
+document.getElementById('searchClose').addEventListener('click',closeSearch);
+searchOverlay.addEventListener('click',e=>{if(e.target===searchOverlay)closeSearch()});
+const searchable=[...document.querySelectorAll('header[id], section[id]')].map(section=>({title:section.querySelector('h1,h2')?.innerText.replace(/\s+/g,' ').trim()||section.id,section,description:section.innerText}));
+searchInput.addEventListener('input',()=>{
+ const q=searchInput.value.trim().toLowerCase();
+ if(!q){searchResults.innerHTML='<div class="search-empty">Type to find a section or project.</div>';return;}
+ const matches=searchable.filter(item=>(item.title+' '+item.description).toLowerCase().includes(q));
+ searchResults.innerHTML=matches.length?matches.map(item=>'<a href="#'+item.section.id+'" data-target="'+item.section.id+'"><span>'+item.title+'</span><span>↗</span></a>').join(''):'<div class="search-empty">No results found. Try “projects”, “PHP”, “skills” or “contact”.</div>';
+ searchResults.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeSearch()));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}});
+const menuToggle=document.getElementById('menuToggle');
+const navlinks=document.getElementById('navlinks');
+menuToggle.addEventListener('click',()=>{const isOpen=navlinks.classList.toggle('show');menuToggle.setAttribute('aria-expanded',String(isOpen));menuToggle.setAttribute('aria-label',isOpen?'Close menu':'Open menu');menuToggle.textContent=isOpen?'×':'☰';});
+navlinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navlinks.classList.remove('show');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open menu');menuToggle.textContent='☰';}));
+const modal=document.getElementById('videoModal'),video=document.getElementById('projectVideo');
+document.querySelectorAll('.preview-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  const source=btn.dataset.video;
+  video.pause();video.removeAttribute('src');video.load();
+  video.src=source;video.muted = btn.dataset.muted === "true";modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  video.play().catch(()=>{});
+}));
+function closeVideo(){video.pause();video.removeAttribute('src');video.load();modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
+document.getElementById('modalClose').addEventListener('click',closeVideo);
+modal.addEventListener('click',e=>{if(e.target===modal)closeVideo()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo()});
+</script>
+</body>
+</html>
